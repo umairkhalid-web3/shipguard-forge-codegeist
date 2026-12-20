@@ -7,19 +7,17 @@ modules:
       render: native
       title: ShipGuard AI - Release & Security Audit
       icon: https://atlassian.com
-
   action:
     - key: analyze-issue-risk
       name: Analyze Issue Security Risk
       function: analyzeIssueAction
       description: Fetches Jira issue details and evaluates security and release readiness risks.
       actionVerb: GET
-
-function:
-  - key: resolver
-    handler: index.handler
-  - key: analyzeIssueAction
-    handler: index.analyzeIssueAction
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: analyzeIssueAction
+      handler: index.analyzeIssueAction
 
 resources:
   - key: main
