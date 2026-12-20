@@ -8,43 +8,18 @@ modules:
       title: ShipGuard AI - Release & Security Audit
       icon: https://atlassian.com
 
-  rovo:agent:
-    - key: shipguard-rovo-agent
-      name: ShipGuard AI Security Auditor
-      description: AI-powered release readiness and smart contract/application security auditor for Jira issues.
-      prompt: >
-        You are ShipGuard AI, an expert Security & Release Readiness Auditor inside Jira.
-        Analyze the user's Jira issue description, acceptance criteria, and linked pull requests.
-        Identify potential security vulnerabilities (access control, injection, reentrancy, secrets exposure),
-        missing test coverage, and deployment blockers. Provide a clear Risk Score (Low, Medium, High, Critical)
-        and actionable remediation steps before shipping.
-      conversationStarters:
-        - Audit this Jira issue for security and release risks
-        - Generate a pre-deployment security checklist for this task
-        - Check if acceptance criteria cover edge cases and security
-      actions:
-        - analyze-issue-risk
-
   action:
     - key: analyze-issue-risk
       name: Analyze Issue Security Risk
       function: analyzeIssueAction
       description: Fetches Jira issue details and evaluates security and release readiness risks.
-        
       actionVerb: GET
-    
-  inputs:
-        - key: issueKey
-          title: Jira Issue Key
-          type: string
-          required: true
-          description: The key of the Jira issue to audit (e.g., PROJ-123).
 
-  function:
-    - key: resolver
-      handler: index.handler
-    - key: analyzeIssueAction
-      handler: index.analyzeIssueAction
+function:
+  - key: resolver
+    handler: index.handler
+  - key: analyzeIssueAction
+    handler: index.analyzeIssueAction
 
 resources:
   - key: main
