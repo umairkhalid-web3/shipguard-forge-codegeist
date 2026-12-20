@@ -34,7 +34,7 @@ modules:
       actionVerb: GET
     
   inputs:
-        issueKey:
+        - key: issueKey
           title: Jira Issue Key
           type: string
           required: true
