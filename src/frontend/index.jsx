@@ -9,7 +9,8 @@ import ForgeReconciler, {
   Heading,
   SectionMessage
 } from '@forge/react';
-import { invoke } from '@forge/resolver';
+import { invoke } from '@forge/bridge';
+
 
 const App = () => {
   const [report, setReport] = useState(null);
