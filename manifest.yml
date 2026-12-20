@@ -30,7 +30,10 @@ modules:
       name: Analyze Issue Security Risk
       function: analyzeIssueAction
       description: Fetches Jira issue details and evaluates security and release readiness risks.
-      inputs:
+        
+      actionVerb: GET
+    
+  inputs:
         issueKey:
           title: Jira Issue Key
           type: string
