@@ -19,16 +19,5 @@ jobs:
       - run: npm install -g @forge/cli
       - run: npm install
       - run: forge settings set usage-analytics false
-      - name: Create Developer Space & Register App
-        run: |
-          forge developer-spaces create --non-interactive "umairkhalid-space" || true
-          SPACE_ID=$(forge developer-spaces list --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(Array.isArray(d) ? d[0].id : (d.spaces ? d.spaces[0].id : ''));")
-          forge register --non-interactive -y -s "$SPACE_ID" "ShipGuard AI"
-      - run: forge deploy --non-interactive
-      - name: Save App ID to Repo
-        run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add manifest.yml
-          git commit -m "chore: save registered app id" || true
-          git push || true
+      - run: forge deploy -e production --non-interactive
+
