@@ -6,6 +6,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
       FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
@@ -17,6 +19,11 @@ jobs:
       - run: npm install -g @forge/cli
       - run: npm install
       - run: forge settings set usage-analytics false
-      - run: forge register --non-interactive "ShipGuard AI"
-
+      - run: forge register --non-interactive --developer-space-name "umairkhalid-space" "ShipGuard AI"
       - run: forge deploy --non-interactive
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add manifest.yml
+          git commit -m "chore: save registered app id" || true
+          git push || true
